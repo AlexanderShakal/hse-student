@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обратная связь · Студенческий дневник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">∑</span> Студенческий дневник</a>
+    <nav aria-label="Основная навигация"><a href="index.html">Главная</a><a aria-current="page" href="feedback.html">Обратная связь</a></nav>
+  </header>
+  <main id="main" class="feedback"><p class="eyebrow">Студенческий дневник</p><h1>Обратная <em>связь</em></h1>
+    <p class="lead">Задайте вопрос об учёбе или предложите тему для следующей записи.</p>
+    <form id="feedback-form">
+      <fieldset><legend>О вас</legend>
+        <label for="author">Имя или псевдоним *</label><input id="author" name="author" maxlength="60" required autocomplete="nickname">
+        <fieldset class="choices"><legend>Кто вы?</legend>
+          <label><input type="radio" name="role" value="Студент" checked> Студент</label>
+          <label><input type="radio" name="role" value="Абитуриент"> Абитуриент</label>
+          <label><input type="radio" name="role" value="Читатель"> Читатель</label></fieldset>
+      </fieldset>
+      <fieldset><legend>Сообщение</legend><label for="topic">Тема</label>
+        <select id="topic" name="topic"><option>Вопрос об учёбе</option><option>Идея для проекта</option><option>Отзыв о сайте</option></select>
+        <label for="message">Текст сообщения *</label><textarea id="message" name="message" rows="5" maxlength="900" required></textarea>
+        <label class="inline"><input name="followup" type="checkbox"> Хочу увидеть разбор этой темы в дневнике</label>
+      </fieldset>
+      <p class="hint">* Обязательные поля. После проверки можно скачать текст обращения<span id="online-note"></span>.</p>
+      <button class="button" type="submit" disabled>Подготовить обращение →</button>
+      <noscript>Для подготовки обращения включите JavaScript в браузере.</noscript>
+    </form>
+    <section id="result" hidden><h2 tabindex="-1">Ваше обращение</h2><pre id="preview"></pre><a id="download" download="feedback.txt">Скачать текст</a> <a id="publish" hidden>Открыть обращение в GitHub ↗</a></section>
+  </main>
+  <script src="feedback.js"></script>
+  <footer><small>Александр · Учебный проект по веб-программированию</small><a href="#main">Наверх ↑</a></footer>
+</body>
+</html>
