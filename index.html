@@ -4,25 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Я — студент ВШЭ · Студенческий дневник</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    /* Оформление графика на главной странице */
+    .hero figure { background-color: #edf2fb; }
+    .hero figcaption { font-variant-numeric: tabular-nums; }
+  </style>
 </head>
-<body>
+<body class="home-page">
   <a class="skip" href="#main">К содержанию</a>
   <header class="bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">∑</span> Студенческий дневник</a>
     <nav aria-label="Основная навигация"><a aria-current="page" href="index.html">Главная</a><a href="feedback.html">Обратная связь</a></nav>
   </header>
   <main id="main">
-    <section class="hero">
+    <section class="hero" aria-labelledby="page-title">
       <div><p class="eyebrow">Дневник прикладного математика</p>
-        <h1>Я — студент <em>ВШЭ.</em></h1>
+        <h1 id="page-title">Я — студент <em style="white-space: nowrap">ВШЭ.</em></h1>
         <p class="lead">Меня зовут Александр. Я изучаю прикладную математику и люблю момент, когда формула из тетради превращается в работающую программу.</p>
         <a class="button" href="#studies">Чем я занимаюсь ↓</a>
       </div>
-      <figure><img src="wave.png" width="1000" height="670" alt="Волнистая поверхность с двумя гребнями и впадинами, показанная линиями координатной сетки"><figcaption><b>Из моей тетради</b> <span>z = sin(x) · cos(y)</span></figcaption></figure>
+      <figure><img src="wave.png" width="1000" height="670" alt="Волнистая поверхность с двумя гребнями и впадинами, показанная линиями координатной сетки"><figcaption><b>Из моей тетради</b> <span style="font-family: Consolas, monospace">z = sin(x) · cos(y)</span></figcaption></figure>
     </section>
     <section id="studies"><p class="eyebrow">Учёба</p><h2>От конспекта к практике</h2>
       <div class="columns"><article><h3>Математика</h3><p>На семинаре по дифференциальным уравнениям я сначала ищу <strong>общее решение</strong>, а затем подставляю начальные условия. График помогает увидеть, как выбор констант меняет траекторию.</p></article>
-      <article><h3>Программирование</h3><p>В <code>Python</code> я строю графики и проверяю вычисления. Поверхность выше получилась из двух знакомых функций. Если зафиксировать <var>y</var> = 0, сечение поверхности даст обычную синусоиду.</p></article>
+      <article><h3>Программирование</h3><p>В <code lang="en">Python</code> я строю графики и проверяю вычисления. Поверхность выше получилась из двух знакомых функций. Если зафиксировать <var>y</var> = 0, сечение поверхности даст обычную синусоиду.</p></article>
       <article><h3>Исследования</h3><p>Меня интересует восстановление изображений. Как заполнить пропуск на фотографии и сохранить резкую границу предмета? С этого вопроса я начал разбирать статью для научного семинара.</p></article></div>
     </section>
     <section class="day"><div><p class="eyebrow">Распорядок</p><h2>Один учебный день</h2>
@@ -30,7 +35,7 @@
     <tr><td><time datetime="09:30">09:30</time></td><td>Лекция и разбор доказательства</td></tr>
     <tr><td><time datetime="11:10">11:10</time></td><td>Семинар по дифференциальным уравнениям</td></tr>
     <tr><td><time datetime="14:00">14:00</time></td><td>Практикум по программированию</td></tr></tbody></table></div>
-    <aside><h3>После пар</h3><ul><li>Сверяю конспект с задачами семинара.</li><li>Проверяю один пример численно.</li><li>Записываю вопросы к следующей встрече.</li></ul><details><summary>Как я проверяю решение?</summary><ol><li>Подставляю его в исходное уравнение.</li><li>Проверяю начальные условия.</li><li>Сравниваю результат с численным графиком.</li></ol></details></aside></section>
+    <aside><h3>После пар</h3><ul class="after-class"><li>Сверяю конспект с задачами семинара.</li><li>Проверяю один пример численно.</li><li>Записываю вопросы к следующей встрече.</li></ul><details><summary>Как я проверяю решение?</summary><ol><li>Подставляю его в исходное уравнение.</li><li>Проверяю начальные условия.</li><li>Сравниваю результат с численным графиком.</li></ol></details></aside></section>
     <p class="next"><a href="feedback.html">Задать вопрос об учёбе →</a></p>
   </main>
   <footer><small>Александр · Учебный проект по веб-программированию</small><a href="#main">Наверх ↑</a></footer>

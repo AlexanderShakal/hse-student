@@ -4,18 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Обратная связь · Студенческий дневник</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    /* Оформление полей и результата на странице обратной связи */
+    .feedback legend { padding-inline: 0.45em; }
+    .feedback #result { border-left: 4px solid var(--blue); }
+  </style>
 </head>
-<body>
+<body class="feedback-page">
   <a class="skip" href="#main">К содержанию</a>
   <header class="bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">∑</span> Студенческий дневник</a>
     <nav aria-label="Основная навигация"><a href="index.html">Главная</a><a aria-current="page" href="feedback.html">Обратная связь</a></nav>
   </header>
   <main id="main" class="feedback"><p class="eyebrow">Студенческий дневник</p><h1>Обратная <em>связь</em></h1>
-    <p class="lead">Задайте вопрос об учёбе или предложите тему для следующей записи.</p>
+    <p class="lead" style="max-width: 46ch">Задайте вопрос об учёбе или предложите тему для следующей записи.</p>
     <form id="feedback-form">
       <fieldset><legend>О вас</legend>
-        <label for="author">Имя или псевдоним *</label><input id="author" name="author" maxlength="60" required autocomplete="nickname">
+        <label for="author">Имя или псевдоним *</label><input type="text" id="author" name="author" maxlength="60" required autocomplete="nickname">
         <fieldset class="choices"><legend>Кто вы?</legend>
           <label><input type="radio" name="role" value="Студент" checked> Студент</label>
           <label><input type="radio" name="role" value="Абитуриент"> Абитуриент</label>
@@ -26,7 +31,7 @@
         <label for="message">Текст сообщения *</label><textarea id="message" name="message" rows="5" maxlength="900" required></textarea>
         <label class="inline"><input name="followup" type="checkbox"> Хочу увидеть разбор этой темы в дневнике</label>
       </fieldset>
-      <p class="hint">* Обязательные поля. После проверки можно скачать текст обращения<span id="online-note"></span>.</p>
+      <p class="hint"><span style="font-weight: 700">* Обязательные поля.</span> После проверки можно скачать текст обращения<span id="online-note"></span>.</p>
       <button class="button" type="submit" disabled>Подготовить обращение →</button>
       <noscript>Для подготовки обращения включите JavaScript в браузере.</noscript>
     </form>
