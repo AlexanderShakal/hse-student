@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Я — студент ВШЭ · Студенческий дневник</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script defer src="campus-chat.js"></script>
   <style>
     /* Оформление графика на главной странице */
     .hero figure { background-color: #edf2fb; }
@@ -14,7 +19,7 @@
 <body class="home-page">
   <a class="skip" href="#main">К содержанию</a>
   <header class="bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">∑</span> Студенческий дневник</a>
-    <nav aria-label="Основная навигация"><a aria-current="page" href="index.html">Главная</a><a href="feedback.html">Обратная связь</a></nav>
+    <nav aria-label="Основная навигация"><a aria-current="page" href="index.html">Главная</a><a href="#campus">Карта и чат</a><a href="feedback.html">Обратная связь</a></nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
@@ -36,7 +41,38 @@
     <tr><td><time datetime="11:10">11:10</time></td><td>Семинар по дифференциальным уравнениям</td></tr>
     <tr><td><time datetime="14:00">14:00</time></td><td>Практикум по программированию</td></tr></tbody></table></div>
     <aside><h3>После пар</h3><ul class="after-class"><li>Сверяю конспект с задачами семинара.</li><li>Проверяю один пример численно.</li><li>Записываю вопросы к следующей встрече.</li></ul><details><summary>Как я проверяю решение?</summary><ol><li>Подставляю его в исходное уравнение.</li><li>Проверяю начальные условия.</li><li>Сравниваю результат с численным графиком.</li></ol></details></aside></section>
-    <p class="next"><a href="feedback.html">Задать вопрос об учёбе →</a></p>
+    <div class="campus-chat">
+      <section id="campus" class="interactive-card" aria-labelledby="campus-title">
+        <h2 id="campus-title">Мой кампус</h2>
+        <p>МИЭМ НИУ ВШЭ, Москва, ул. Таллинская, 34.</p>
+        <div id="campus-map" class="campus-map" role="region" aria-label="Интерактивная карта кампуса МИЭМ"></div>
+        <p id="map-status" class="interactive-status" role="status" hidden></p>
+        <div class="interactive-actions map-actions">
+          <button type="button" class="button secondary-button" id="center-campus" disabled>К корпусу</button>
+          <a href="https://www.openstreetmap.org/?mlat=55.80333&amp;mlon=37.40980#map=17/55.80333/37.40980">Открыть в OpenStreetMap ↗</a>
+        </div>
+      </section>
+      <section id="chat" class="interactive-card" aria-labelledby="chat-title">
+        <h2 id="chat-title">Чат с автором</h2>
+        <p>Демонстрационный чат. Сообщения и записи остаются в этой вкладке.</p>
+        <div id="chat-log" class="chat-log" role="log" aria-label="Переписка" tabindex="0">
+          <ul id="chat-messages">
+            <li class="chat-message"><strong>Александр · автоответ</strong><p>Привет! Спроси про математику, программирование или кампус.</p></li>
+          </ul>
+        </div>
+        <form id="chat-form" aria-label="Написать в чат">
+          <label for="chat-input">Сообщение</label>
+          <textarea id="chat-input" class="chat-input" rows="2" maxlength="500" required></textarea>
+          <div class="interactive-actions">
+            <button type="submit" class="button" disabled>Отправить</button>
+            <button type="button" class="button secondary-button" id="record-voice" disabled>Записать голосовое</button>
+          </div>
+          <p id="voice-status" class="interactive-status" role="status"></p>
+        </form>
+      </section>
+      <noscript>Для интерактивной карты и чата включите JavaScript.</noscript>
+    </div>
+    <p class="next"><a href="feedback.html">Открыть форму обратной связи →</a></p>
   </main>
   <footer><small>Александр · Учебный проект по веб-программированию</small><a href="#main">Наверх ↑</a></footer>
 </body>

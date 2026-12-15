@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Обратная связь · Студенческий дневник</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <style>
     /* Оформление полей и результата на странице обратной связи */
     .feedback legend { padding-inline: 0.45em; }
@@ -14,7 +14,7 @@
 <body class="feedback-page">
   <a class="skip" href="#main">К содержанию</a>
   <header class="bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">∑</span> Студенческий дневник</a>
-    <nav aria-label="Основная навигация"><a href="index.html">Главная</a><a aria-current="page" href="feedback.html">Обратная связь</a></nav>
+    <nav aria-label="Основная навигация"><a href="index.html">Главная</a><a href="index.html#campus">Карта и чат</a><a aria-current="page" href="feedback.html">Обратная связь</a></nav>
   </header>
   <main id="main" class="feedback"><p class="eyebrow">Студенческий дневник</p><h1>Обратная <em>связь</em></h1>
     <p class="lead" style="max-width: 46ch">Задайте вопрос об учёбе или предложите тему для следующей записи.</p>
@@ -37,7 +37,7 @@
     </form>
     <section id="result" hidden><h2 tabindex="-1">Ваше обращение</h2><pre id="preview"></pre><a id="download" download="feedback.txt">Скачать текст</a> <a id="publish" hidden>Открыть обращение в GitHub ↗</a></section>
   </main>
-  <script src="feedback.js"></script>
+  <script src="feedback.js?v=3"></script>
   <footer><small>Александр · Учебный проект по веб-программированию</small><a href="#main">Наверх ↑</a></footer>
 </body>
 </html>
