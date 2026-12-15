@@ -115,11 +115,16 @@ function initChat() {
 
     if (audioUrl) {
       const audio = document.createElement('audio');
-      audio.src = audioUrl;
       audio.controls = true;
       audio.preload = 'metadata';
       audio.setAttribute('aria-label', 'Голосовое сообщение');
+      audio.addEventListener('error', () => {
+        message.textContent = 'Голосовое не воспроизводится. Попробуйте записать его ещё раз.';
+        audio.remove();
+        URL.revokeObjectURL(audioUrl);
+      }, { once: true });
       item.append(audio);
+      audio.src = audioUrl;
     }
 
     messages.append(item);
